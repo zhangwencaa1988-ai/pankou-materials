@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf2">
+<title>一扣一脉 · 海派新韵｜盘扣系列微课创作素材库</title>
+<link rel="icon" href="art/3232-08.png">
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="guide" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2.5-10-1v14c4-1.5 8-1 10 1 2-2 6-2.5 10-1V5c-4-1.5-8-1-10 1v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M10 7v6m-3-3h6"/></symbol>
+</svg>
+<header><div class="wrap row">
+<div class="brand"><img src="art/3232-08.png" alt="" width="38" height="38">AI智创非遗<span>·</span>畅想人民城市</div>
+<button class="help" id="openHelp"><svg class="icon" aria-hidden="true"><use href="#guide"/></svg>下载指南</button>
+</div></header>
+<main>
+<section class="hero">
+<h1><picture><source media="(max-width: 720px)" srcset="art/cover-small.webp"><img class="cover" src="art/cover.webp" width="2880" height="1617" fetchpriority="high" alt="AI智创非遗·畅想人民城市　非遗精品微课系列　盘扣系列《一扣一脉 海派新韵》　上海市杨浦区青少年活动中心（上海市杨浦区劳动教育中心）"></picture></h1>
+<a class="filled" href="packs/all.zip" download="一扣一脉·海派新韵-四课创作素材.zip"><svg class="icon" aria-hidden="true"><use href="#dl"/></svg>下载全部素材<span id="total">ZIP</span></a>
+</section>
+<section class="wrap library" aria-labelledby="libtitle">
+<div class="row heading"><h2 id="libtitle">创作素材库</h2>
+<div class="switch" aria-label="浏览方式" role="group">
+<button id="byLesson" aria-pressed="true">按课下载</button><button id="byFile" aria-pressed="false">单张下载</button></div></div>
+<div id="gallery"></div>
+<noscript>请启用 JavaScript 查看单张素材，或使用上方的「下载全部素材」。</noscript>
+</section>
+</main>
+<footer class="wrap"><div class="rule"><img src="art/3232-08.png" width="23" height="23" alt=""></div>上海市杨浦区青少年活动中心<span>（上海市杨浦区劳动教育中心）</span></footer>
+<dialog id="detail" aria-labelledby="dialogTitle">
+<div class="row top"><h2 id="dialogTitle"></h2><button aria-label="关闭" id="dismiss"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="content"></div>
+</dialog>
+</body>
+</html>
