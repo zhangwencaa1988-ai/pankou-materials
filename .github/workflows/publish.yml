@@ -1,0 +1,52 @@
+name: Publish course materials
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Assemble site and course ZIP files
+        run: |
+          mkdir -p _site/packs
+          cp -R art original index.html style.css catalog.js app.js _site/
+          cd _site
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, zipfile
+          catalog = Path('catalog.js').read_text(encoding='utf-8')
+          data = json.loads(catalog.split(' = ',1)[1].split(';',1)[0])
+          assert len(data)==4 and sum(len(c['files']) for c in data)==19
+          with zipfile.ZipFile('packs/all.zip','w') as total:
+              for course in data:
+                  with zipfile.ZipFile(f"packs/{course['id']}.zip",'w') as pack:
+                      for item in course['files']:
+                          assert Path(f"art/{item['id']}.webp").is_file()
+                          pack.write(item['file'],item['name'])
+                          total.write(item['file'],f"{course['label']} {course['title']}/{item['name']}")
+          for item in Path('packs').glob('*.zip'):
+              with zipfile.ZipFile(item) as bundle:
+                  assert bundle.testzip() is None
+                  print(item, len(bundle.namelist()), item.stat().st_size)
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v4
